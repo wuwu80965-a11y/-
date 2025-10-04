@@ -1,0 +1,112 @@
+:root {
+  --bg1: #0f1724;
+  --bg2: #061021;
+  --muted: rgba(255,255,255,0.65);
+  --accent: #7b61ff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border-radius: 16px;
+  padding: 18px;
+  max-width: 95vw;
+  width: 480px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  text-align: center;
+  backdrop-filter: blur(6px) saturate(120%);
+}
+
+h1 {
+  font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.picker-wrap { margin-bottom: 8px; text-align:left; }
+
+.picker-label { display:block; margin:8px 0 6px; font-size:0.9rem; color:var(--muted); }
+
+#targetPicker, #targetDate, #targetTime {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  background: rgba(0,0,0,0.18);
+  color: #fff;
+}
+
+.fallback { display:none; margin-top:8px; gap:8px; }
+
+.big-time {
+  font-size: clamp(1.6rem, 8vw, 2.4rem);
+  font-weight: 700;
+  margin: 14px 0;
+}
+
+.muted { color: var(--muted); font-size:0.95rem; }
+
+.countdown {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  justify-content: center;
+}
+
+.pill {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  padding: 12px;
+  border-radius: 14px;
+  text-align: center;
+  min-width: 90px;
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms;
+}
+
+.pill:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+
+.pill .num {
+  font-size: clamp(1.2rem, 7vw, 1.8rem);
+  font-weight: 700;
+  display: inline-block;
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1), color 200ms;
+  will-change: transform;
+}
+
+.pill.updated .num {
+  transform: scale(1.18);
+  color: #ffd166;
+}
+
+.pill .label {
+  font-size: clamp(0.8rem, 3.5vw, 1rem);
+  color: var(--muted);
+  margin-top: 6px;
+  display:block;
+}
+
+@media (max-width: 420px) {
+  .countdown {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 320px) {
+  .countdown {
+    grid-template-columns: 1fr;
+  }
+}

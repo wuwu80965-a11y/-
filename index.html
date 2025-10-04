@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>自定义目标日期倒计时（修复版）</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="card" role="application" aria-label="倒计时">
+    <h1>倒计时</h1>
+
+    <div class="picker-wrap">
+      <label for="targetPicker" class="picker-label">选择目标日期时间（本地）</label>
+      <input type="datetime-local" id="targetPicker" step="1" autocomplete="off">
+      <div id="fallbackPicker" class="fallback" aria-hidden="true">
+        <label class="picker-label">后备：选择日期</label>
+        <input type="date" id="targetDate">
+        <label class="picker-label">后备：选择时间</label>
+        <input type="time" id="targetTime" step="1">
+      </div>
+    </div>
+
+    <div class="big-time" id="localClock" aria-live="polite">--:--:--</div>
+    <div id="isoNow" class="muted">同步中…</div>
+
+    <div class="countdown" role="list" aria-label="倒计时数字">
+      <div class="pill" role="listitem"><div class="num" id="days">0</div><div class="label">天</div></div>
+      <div class="pill" role="listitem"><div class="num" id="hours">00</div><div class="label">小时</div></div>
+      <div class="pill" role="listitem"><div class="num" id="minutes">00</div><div class="label">分钟</div></div>
+      <div class="pill" role="listitem"><div class="num" id="seconds">00</div><div class="label">秒</div></div>
+      <div class="pill" role="listitem"><div class="num" id="millis">000</div><div class="label">毫秒</div></div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
